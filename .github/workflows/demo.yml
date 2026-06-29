@@ -1,0 +1,45 @@
+name: Upload Maestro Test Suite
+
+on:
+  workflow_dispatch:
+
+jobs:
+  upload-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install zip
+        run: sudo apt-get update && sudo apt-get install -y zip jq
+
+      - name: Create Maestro ZIP
+        run: |
+          zip -r maestro.zip \
+            common \
+            config \
+            flows \
+            locators \
+            messages \
+            scripts \
+            suites \
+            testdata
+
+      - name: Upload Test Suite
+        run: |
+          RESPONSE=$(curl -s \
+            -u "${{ secrets.BS_USERNAME }}:${{ secrets.BS_ACCESS_KEY }}" \
+            -X POST "https://api-cloud.browserstack.com/app-automate/maestro/v2/test-suite" \
+            -F "file=@maestro.zip")
+
+          echo "$RESPONSE"
+
+          TEST_SUITE=$(echo "$RESPONSE" | jq -r '.test_suite_url')
+
+          echo "TEST_SUITE=$TEST_SUITE" >> $GITHUB_ENV
+
+      - name: Print Test Suite URL
+        run: |
+          echo "Test Suite URL:"
+          echo "$TEST_SUITE"
