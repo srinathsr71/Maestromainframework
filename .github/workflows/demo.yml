@@ -15,6 +15,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y zip jq
 
       - name: Create Maestro ZIP
+        working-directory: maestro
         run: |
           zip -r maestro.zip \
             common \
@@ -25,8 +26,8 @@ jobs:
             scripts \
             suites \
             testdata
-
       - name: Upload Test Suite
+        working-directory: maestro
         run: |
           RESPONSE=$(curl -s \
             -u "${{ secrets.BS_USERNAME }}:${{ secrets.BS_ACCESS_KEY }}" \
