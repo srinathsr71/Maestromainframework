@@ -1,0 +1,32 @@
+appId: ${APP_ID}
+---
+
+- tapOn:
+    id: ${output.nameField}
+- inputText: ${output.staticName}
+
+- tapOn:
+    id: ${output.phoneField}
+- inputText: ${output.phoneDuplicate}
+
+- tapOn:
+    id: ${output.emailField}
+- inputText: ${output.emailForPhoneDuplicate}
+
+- tapOn:
+    id: ${output.passwordField}
+- inputText: ${output.staticPassword}
+
+- hideKeyboard
+
+- tapOn:
+    id: ${output.submitButton}
+
+- extendedWaitUntil:
+    visible: ${output.phoneAlreadyExists}
+    timeout: 5000
+
+- assertVisible: ${output.phoneAlreadyExists}
+
+- assertVisible:
+    text: ${output.signInButton}

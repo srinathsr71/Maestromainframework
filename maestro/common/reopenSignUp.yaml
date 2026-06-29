@@ -1,0 +1,11 @@
+appId: ${APP_ID}
+---
+- runFlow:
+    when:
+      visible:
+        id: "icon-button"
+    commands:
+      - tapOn:
+          id: "icon-button"
+
+- tapOn: ${output.signUpButton}

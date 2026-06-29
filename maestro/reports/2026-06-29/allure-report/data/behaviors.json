@@ -1,0 +1,1 @@
+{"uid":"b1a8273437954620fa374b796ffaacdd","name":"behaviors","children":[{"name":"mainRegistration","uid":"62452140816bc6df","parentUid":"b1a8273437954620fa374b796ffaacdd","status":"failed","time":{"duration":176000},"flaky":false,"newFailed":false,"newPassed":false,"newBroken":false,"retriesCount":0,"retriesStatusChange":false,"parameters":[],"tags":[]}]}

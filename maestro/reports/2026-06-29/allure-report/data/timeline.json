@@ -1,0 +1,1 @@
+{"uid":"ab17fc5a4eb3bca4b216b548c7f9fcbc","name":"timeline","children":[{"name":"mainRegistration","uid":"62452140816bc6df","parentUid":"ab17fc5a4eb3bca4b216b548c7f9fcbc","status":"failed","time":{"duration":176000},"flaky":false,"newFailed":false,"newPassed":false,"newBroken":false,"retriesCount":0,"retriesStatusChange":false,"parameters":[],"tags":[]}]}

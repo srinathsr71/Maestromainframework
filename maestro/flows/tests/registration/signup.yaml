@@ -1,0 +1,27 @@
+appId: ${APP_ID}
+---
+
+- tapOn:
+    id: ${output.nameField}
+- inputText: ${output.name}
+
+- hideKeyboard
+
+- tapOn:
+    id: ${output.phoneField}
+- inputText: ${output.phone}
+
+- tapOn:
+    id: ${output.emailField}
+- inputText: ${output.email}
+
+- tapOn:
+    id: ${output.passwordField}
+- inputText: ${output.password}
+
+- hideKeyboard
+
+- tapOn:
+    id: ${output.submitButton}
+
+- assertVisible: "Order Now"

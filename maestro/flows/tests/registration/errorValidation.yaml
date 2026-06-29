@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+---
+
+- tapOn:
+    id: ${output.submitButton}
+
+- assertVisible:
+    text: ${output.nameRequired}
+
+- assertVisible:
+    text: ${output.phoneRequired}
+
+- assertVisible:
+    text: ${output.emailRequired}
+
+- assertVisible:
+    text: ${output.passwordRequired}

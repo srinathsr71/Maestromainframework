@@ -1,0 +1,37 @@
+appId: ${APP_ID}
+---
+
+#########################################################
+# Setup (once)
+#########################################################
+
+- runFlow: ../common/launchApp.yaml
+- runFlow: ../common/permissions.yaml
+- runFlow: ../common/popupHandler.yaml
+
+- runScript: ../locators/registrationLocators.js
+- runScript: ../messages/registrationMessages.js
+- runScript: ../testdata/dynamicUserCreation.js
+- runScript: ../testdata/negativeValidation.js
+
+- tapOn: ${output.signUpButton}
+
+#########################################################
+# Registration tests (one session)
+#########################################################
+
+- runFlow: ../flows/tests/registration/emailValidation.yaml
+- runFlow: ../common/reopenSignUp.yaml
+
+- runFlow: ../flows/tests/registration/phoneNumberValidation.yaml
+- runFlow: ../common/reopenSignUp.yaml
+
+- runFlow: ../flows/tests/registration/phoneEmailValidation.yaml
+- runFlow: ../common/reopenSignUp.yaml
+
+- runFlow: ../flows/tests/registration/errorValidation.yaml
+- runFlow: ../common/reopenSignUp.yaml
+
+- runFlow: ../flows/tests/registration/signup.yaml
+
+- stopApp

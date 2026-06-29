@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="Medium_Phone" tests="1" failures="1" time="176.0">
+    <testcase id="mainRegistration" name="mainRegistration" classname="mainRegistration" file="flows\mainRegistration.yaml" time="176.0" status="ERROR">
+      <failure>Assertion is false: "Order Now" is visible</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

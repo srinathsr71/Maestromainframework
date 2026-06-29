@@ -1,0 +1,16 @@
+environment: QA
+
+APP_ID: com.spacebox.preview
+
+app:
+  packageName: com.spacebox.preview
+
+timeouts:
+  launch: 5000
+  animation: 3000
+  screenLoad: 10000
+  elementWait: 5000
+
+reports:
+  logFolder: reports/logs
+  screenshotFolder: reports/screenshots
